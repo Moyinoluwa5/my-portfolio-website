@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculator — Moyinoluwa</title>
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --surface: #131720;
+        --surface-2: #1b202c;
+        --border: #262c3a;
+        --text: #e8ecf3;
+        --text-dim: #8b93a7;
+        --accent: #6366f1;
+        --accent-2: #22d3ee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5em;
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 2em 1em;
+      }
+
+      .back-link {
+        color: var(--text-dim);
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 500;
+      }
+
+      .back-link:hover {
+        color: var(--accent-2);
+      }
+
+      h1 {
+        font-size: 1.3em;
+        margin: 0;
+      }
+
+      .calculator {
+        width: 320px;
+        max-width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.2em;
+      }
+
+      .display {
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 1em 0.9em;
+        margin-bottom: 1em;
+        text-align: right;
+        overflow: hidden;
+      }
+
+      .display .previous {
+        color: var(--text-dim);
+        font-size: 0.9em;
+        min-height: 1.2em;
+      }
+
+      .display .current {
+        font-size: 2em;
+        font-weight: 600;
+        word-break: break-all;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.6em;
+      }
+
+      button {
+        font-family: inherit;
+        font-size: 1.1em;
+        font-weight: 600;
+        padding: 0.9em 0;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        cursor: pointer;
+        transition: transform 0.1s ease, background 0.15s ease;
+      }
+
+      button:hover {
+        background: #232a3a;
+      }
+
+      button:active {
+        transform: scale(0.95);
+      }
+
+      .op {
+        background: rgba(99, 102, 241, 0.15);
+        color: var(--accent-2);
+      }
+
+      .op:hover {
+        background: rgba(99, 102, 241, 0.28);
+      }
+
+      .equals {
+        background: var(--accent);
+        color: #fff;
+        grid-column: span 2;
+      }
+
+      .equals:hover {
+        background: #4f52e0;
+      }
+
+      .clear,
+      .backspace {
+        color: #f87171;
+      }
+
+      .zero {
+        grid-column: span 2;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+    <h1>Calculator</h1>
+
+    <div class="calculator">
+      <div class="display">
+        <div class="previous" id="previous"></div>
+        <div class="current" id="current">0</div>
+      </div>
+      <div class="buttons">
+        <button class="clear" data-action="clear">C</button>
+        <button class="backspace" data-action="backspace">&larr;</button>
+        <button class="op" data-action="operator" data-value="%">%</button>
+        <button class="op" data-action="operator" data-value="÷">÷</button>
+
+        <button data-action="number" data-value="7">7</button>
+        <button data-action="number" data-value="8">8</button>
+        <button data-action="number" data-value="9">9</button>
+        <button class="op" data-action="operator" data-value="×">×</button>
+
+        <button data-action="number" data-value="4">4</button>
+        <button data-action="number" data-value="5">5</button>
+        <button data-action="number" data-value="6">6</button>
+        <button class="op" data-action="operator" data-value="-">-</button>
+
+        <button data-action="number" data-value="1">1</button>
+        <button data-action="number" data-value="2">2</button>
+        <button data-action="number" data-value="3">3</button>
+        <button class="op" data-action="operator" data-value="+">+</button>
+
+        <button class="zero" data-action="number" data-value="0">0</button>
+        <button data-action="decimal">.</button>
+        <button class="equals" data-action="equals">=</button>
+      </div>
+    </div>
+
+    <script>
+      const previousEl = document.getElementById("previous");
+      const currentEl = document.getElementById("current");
+
+      let currentInput = "0";
+      let firstOperand = null;
+      let operator = null;
+      let waitingForSecondOperand = false;
+
+      function updateDisplay() {
+        currentEl.textContent = currentInput;
+        previousEl.textContent =
+          firstOperand !== null && operator
+            ? `${formatNumber(firstOperand)} ${operator}`
+            : "";
+      }
+
+      function formatNumber(num) {
+        return Number.isInteger(num) ? num : parseFloat(num.toFixed(10));
+      }
+
+      function inputNumber(digit) {
+        if (waitingForSecondOperand) {
+          currentInput = digit;
+          waitingForSecondOperand = false;
+        } else {
+          currentInput = currentInput === "0" ? digit : currentInput + digit;
+        }
+      }
+
+      function inputDecimal() {
+        if (waitingForSecondOperand) {
+          currentInput = "0.";
+          waitingForSecondOperand = false;
+          return;
+        }
+        if (!currentInput.includes(".")) {
+          currentInput += ".";
+        }
+      }
+
+      function backspace() {
+        currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : "0";
+      }
+
+      function clearAll() {
+        currentInput = "0";
+        firstOperand = null;
+        operator = null;
+        waitingForSecondOperand = false;
+      }
+
+      function calculate(first, second, op) {
+        switch (op) {
+          case "+":
+            return first + second;
+          case "-":
+            return first - second;
+          case "×":
+            return first * second;
+          case "÷":
+            return second === 0 ? NaN : first / second;
+          case "%":
+            return first % second;
+          default:
+            return second;
+        }
+      }
+
+      function handleOperator(nextOperator) {
+        const inputValue = parseFloat(currentInput);
+
+        if (operator && waitingForSecondOperand) {
+          operator = nextOperator;
+          return;
+        }
+
+        if (firstOperand === null) {
+          firstOperand = inputValue;
+        } else if (operator) {
+          const result = calculate(firstOperand, inputValue, operator);
+          currentInput = String(formatNumber(result));
+          firstOperand = result;
+        }
+
+        waitingForSecondOperand = true;
+        operator = nextOperator;
+      }
+
+      function handleEquals() {
+        if (operator === null || waitingForSecondOperand) return;
+        const inputValue = parseFloat(currentInput);
+        const result = calculate(firstOperand, inputValue, operator);
+        currentInput = String(formatNumber(result));
+        firstOperand = null;
+        operator = null;
+        waitingForSecondOperand = false;
+      }
+
+      document.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const { action, value } = button.dataset;
+          if (action === "number") inputNumber(value);
+          else if (action === "decimal") inputDecimal();
+          else if (action === "operator") handleOperator(value);
+          else if (action === "equals") handleEquals();
+          else if (action === "clear") clearAll();
+          else if (action === "backspace") backspace();
+          updateDisplay();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key >= "0" && e.key <= "9") inputNumber(e.key);
+        else if (e.key === ".") inputDecimal();
+        else if (e.key === "+") handleOperator("+");
+        else if (e.key === "-") handleOperator("-");
+        else if (e.key === "*") handleOperator("×");
+        else if (e.key === "/") {
+          e.preventDefault();
+          handleOperator("÷");
+        } else if (e.key === "Enter" || e.key === "=") handleEquals();
+        else if (e.key === "Backspace") backspace();
+        else if (e.key === "Escape") clearAll();
+        updateDisplay();
+      });
+
+      updateDisplay();
+    </script>
+  </body>
+</html>
