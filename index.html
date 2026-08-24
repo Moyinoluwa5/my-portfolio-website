@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Olatunji Testimony Moyinoluwa — Web Developer</title>
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="#" class="logo">Moyinoluwa<span class="dot">.</span></a>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Olatunji Testimony<br />Moyinoluwa</h1>
+        <p class="role">Web Developer</p>
+        <p class="tagline">
+          I build clean, functional websites — and this one marks the start
+          of that journey.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </section>
+
+      <section id="skills">
+        <p class="section-eyebrow">What I Know</p>
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <span class="skill-badge">HTML</span>
+          <span class="skill-badge">CSS</span>
+          <span class="skill-badge">Responsive Design</span>
+          <span class="skill-badge">Git &amp; GitHub</span>
+          <span class="skill-badge">Always Learning</span>
+        </div>
+      </section>
+
+      <section id="projects">
+        <p class="section-eyebrow">Recent Work</p>
+        <h2>Projects</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-card-top">
+              <span class="project-tag">Web</span>
+            </div>
+            <h3>Personal Portfolio</h3>
+            <p>
+              My very first website — built from scratch with HTML and CSS
+              to showcase who I am and what I'm learning.
+            </p>
+          </article>
+
+          <a class="project-card project-card-link" href="projects/calculator.html">
+            <div class="project-card-top">
+              <span class="project-tag">JavaScript</span>
+            </div>
+            <h3>Calculator</h3>
+            <p>
+              A working calculator built with HTML, CSS, and JavaScript —
+              supports keyboard input too. My first project using
+              JavaScript logic.
+            </p>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <p class="section-eyebrow">Let's Connect</p>
+        <h2>Contact</h2>
+        <div class="contact-card">
+          <a class="contact-row" href="tel:08124719242">
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">08124719242</span>
+          </a>
+          <a
+            class="contact-row"
+            href="https://wa.me/2347046455054"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value">07046455054</span>
+          </a>
+          <a class="contact-row" href="mailto:olatunjimoyin3@gmail.com">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">olatunjimoyin3@gmail.com</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Olatunji Testimony Moyinoluwa. Built with HTML &amp; CSS.</p>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector(".nav-toggle");
+      const links = document.querySelector(".nav-links");
+      toggle.addEventListener("click", () => {
+        const isOpen = links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", isOpen);
+        toggle.classList.toggle("open");
+      });
+      links.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          links.classList.remove("open");
+          toggle.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        })
+      );
+    </script>
+  </body>
+</html>
